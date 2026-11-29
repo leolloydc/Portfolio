@@ -255,3 +255,22 @@ if (!reduceMotion) {
     if (visible) frame = requestAnimationFrame(loop);
   }).observe(svg);
 }
+
+/* ---------- Porchlight walkers: flip through each sprite's walk frames ---------- */
+const walkers = [...document.querySelectorAll(".sprite[data-frames]")];
+walkers.forEach((img) => {
+  img.frames = img.dataset.frames.split(",").map((f) => `img/sprites/${f}.png`);
+  img.frames.forEach((src) => { new Image().src = src; });
+  img.step = 0;
+});
+if (!reduceMotion && walkers.length) {
+  let timer;
+  const tick = () => walkers.forEach((img) => {
+    img.step = (img.step + 1) % img.frames.length;
+    img.src = img.frames[img.step];
+  });
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting) timer = setInterval(tick, 150);
+  }).observe(document.querySelector(".porchlight"));
+}

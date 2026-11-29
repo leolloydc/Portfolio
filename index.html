@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -53,17 +53,90 @@
       <span class="num">01</span>
       <h2>Projects</h2>
     </div>
-    <p class="section-note reveal">Most of these were built in October 2026 with Claude (Anthropic) as a pair
-      programmer, and they all run on a 16 GB MacBook Air M2. <span class="hint-hover">Hover over a project for the details.</span><span class="hint-tap">Tap a project for the details.</span></p>
+    <p class="section-note reveal">I built these projects with Claude as a pair programmer. My AI tools run on a 16 GB MacBook Air M2. <span class="hint-hover">Hover over a project for the details.</span><span class="hint-tap">Tap a project for the details.</span></p>
+
+    <!-- Porchlight: Vi's and Saki's desktop rooms, drawn with their real sprites -->
+    <div class="porchlight reveal" aria-label="Vi and Saki walking around their rooms in Porchlight">
+      <div class="porch-head">
+        <p class="eyebrow">Porchlight · a native Mac app</p>
+        <h3>Vi and Saki live in little pixel rooms on my desktop.</h3>
+        <p>Porchlight is the Swift app that holds both companions' chats and rooms. The room follows the time of day,
+          the sprite follows what she's doing and what she's wearing today, and her cat wanders in now and then.
+          Between them there are nearly 400 sprite images.</p>
+      </div>
+      <div class="rooms">
+        <figure class="room" style="--room: url(img/shots/room-vi-night.jpg)">
+          <div class="walker" style="--dur: 15s"><img class="sprite" src="img/sprites/walk-1.png" data-frames="walk-1,walk-2,walk-3,walk-4" alt="Vi walking"></div>
+          <div class="walker pet" style="--dur: 22s; --delay: -9s"><img class="sprite" src="img/sprites/camus-walk-1.png" data-frames="camus-walk-1,camus-walk-2,camus-walk-3,camus-walk-4" alt="Camus the cat walking"></div>
+          <figcaption>Vi's room at night, with Camus</figcaption>
+        </figure>
+        <figure class="room" style="--room: url(img/shots/room-saki-day.jpg)">
+          <div class="walker" style="--dur: 13s; --delay: -5s"><img class="sprite" src="img/sprites/saki-walk-1.png" data-frames="saki-walk-1,saki-walk-2,saki-walk-3,saki-walk-4" alt="Saki walking"></div>
+          <div class="walker pet" style="--dur: 19s; --delay: -2s"><img class="sprite" src="img/sprites/juju-walk-1.png" data-frames="juju-walk-1,juju-walk-2,juju-walk-3,juju-walk-4" alt="Juju the cat walking"></div>
+          <figcaption>Saki's room by day, with Juju</figcaption>
+        </figure>
+      </div>
+      <ul class="poses" aria-label="A few of their sprites">
+        <li><img src="img/sprites/idle.png" alt=""><span>Idle</span></li>
+        <li><img src="img/sprites/reading.png" alt=""><span>Reading</span></li>
+        <li><img src="img/sprites/guitar.png" alt=""><span>Guitar</span></li>
+        <li><img src="img/sprites/gaming.png" alt=""><span>Gaming</span></li>
+        <li><img src="img/sprites/vi-smug.png" alt=""><span>Smug</span></li>
+        <li><img src="img/sprites/saki-hello.png" alt=""><span>Hello</span></li>
+        <li><img src="img/sprites/saki-study.png" alt=""><span>Studying</span></li>
+        <li><img src="img/sprites/saki-laptop.png" alt=""><span>Laptop</span></li>
+        <li><img src="img/sprites/saki-baking.png" alt=""><span>Baking</span></li>
+        <li><img src="img/sprites/saki-huff.png" alt=""><span>Huff</span></li>
+      </ul>
+    </div>
 
     <div class="grid">
 
       <article class="card reveal" tabindex="0">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg></div>
+        <div class="thumb room-thumb" style="--room: url(img/shots/room-vi-night.jpg)"><img src="img/sprites/idle.png" alt="Vi's sprite standing in her room"></div>
+        <h3>Vi</h3>
+        <p class="tagline">A private, local AI companion with long-term memory.</p>
+        <p class="tags"><span>Python</span><span>Ollama</span><span>launchd</span></p>
+        <div class="detail">
+          <p>A local AI companion with long-term memory. The chat, the model and every memory stay on the Mac.
+            Porchlight brings Vi's chat and desktop room together in one place.</p>
+          <ul>
+            <li>Runs as launchd services that start at login and restart if they crash.</li>
+            <li>Vi and Saki share a local model through Ollama.</li>
+            <li>She keeps her own moods, sleep schedule and free time, and can text first.</li>
+            <li>On my iPhone she's a Home Screen app over Tailscale, with push notifications and an offline outbox.</li>
+            <li>An optional discoveries feed reads a fixed list of public feeds through a safety pipeline and sends nothing out.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Ollama</span><span>launchd</span><span>Long-term memory</span></p>
+          <span class="repo private">Private repository</span>
+        </div>
+      </article>
+
+      <article class="card reveal" tabindex="0">
+        <div class="thumb room-thumb" style="--room: url(img/shots/room-saki-day.jpg)"><img src="img/sprites/saki-idle.png" alt="Saki's sprite standing in her room"></div>
+        <h3>Saki Companion</h3>
+        <p class="tagline">A local AI companion built around Sakura Mina, a character I created.</p>
+        <p class="tags"><span>Python</span><span>Ollama</span><span>Swift</span></p>
+        <div class="detail">
+          <p>Saki runs on the same companion engine as Vi, with her own personality, long-term memory,
+            chat, and desktop room in Porchlight. She's Vi's rival, and the two have private conversations of their own.</p>
+          <ul>
+            <li>Her room above the chat shows the painting for the time of day, her sprite in today's outfit, and Juju the cat.</li>
+            <li>On my iPhone she's a Home Screen app with push notifications. Messages typed offline wait and send later with their real time.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Ollama</span><span>Swift</span><span>Web Push</span><span>Tailscale</span></p>
+          <span class="repo private">Private repository</span>
+        </div>
+      </article>
+
+      <article class="card reveal" tabindex="0">
+        <div class="thumb"><img src="img/shots/f5-generate.jpg" alt="F5 Studio showing a finished 247-paragraph project, 36 minutes of audio" loading="lazy"></div>
         <h3>F5 Studio</h3>
         <p class="tagline">An offline Mac app that turns long scripts into audio with a cloned voice.</p>
         <p class="tags"><span>Python</span><span>Swift</span><span>F5-TTS</span></p>
         <div class="detail">
+          <figure class="shot"><img src="img/shots/f5-generate.jpg" alt="F5 Studio's Generate tab: 247 of 247 paragraphs done, grouped by section" loading="lazy">
+            <figcaption>A finished Civil Procedure reviewer: 247 paragraphs, about 37 minutes of audio.</figcaption></figure>
           <p>An offline Mac app that turns long scripts, such as study reviewers, lecture notes and tutoring
             scripts, into long-form audio with F5-TTS voice cloning. You pick a 5–10 second reference voice
             and it generates audio one paragraph at a time on the Apple GPU.</p>
@@ -80,19 +153,23 @@
       </article>
 
       <article class="card reveal" tabindex="0">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg></div>
+        <div class="thumb"><img style="object-position: 75% 20%" src="img/shots/cogitator-answer.jpg" alt="The Cogitator answering a question about forum shopping, citing two notes" loading="lazy"></div>
         <h3>The Cogitator</h3>
         <p class="tagline">A study machine that answers from my Obsidian law notes first, with sources.</p>
         <p class="tags"><span>Python</span><span>Open WebUI</span><span>RAG</span></p>
         <div class="detail">
-          <p>Open WebUI on a custom OpenAI-compatible bridge. Every question is answered from my Obsidian notes
-            first, with the sources shown as links back into the vault.</p>
+          <figure class="shot"><img src="img/shots/cogitator-answer.jpg" alt="The Cogitator listing the elements of forum shopping, with numbered citations to note lines" loading="lazy">
+            <figcaption>Asked for the elements of forum shopping, it answers from my CPRA notes and cites the exact lines.</figcaption></figure>
+          <figure class="shot"><img src="img/shots/cogitator-home.jpg" alt="The Cogitator's start page with suggested drills and a feed of recent Supreme Court rulings" loading="lazy">
+            <figcaption>The start page: suggested drills and the latest Supreme Court rulings, each one a click away from a digest.</figcaption></figure>
+          <p>Open WebUI on a custom OpenAI-compatible bridge that searches my Obsidian notes first and links
+            back to the vault. When it falls back to a general answer, it labels it as unchecked against my notes.</p>
           <ul>
             <li><code>/digest</code> writes case digests in my own Case Brief template from my notes plus LawPhil, the SC E-Library and the Official Gazette, and refuses rather than digest from memory. <code>/recit</code> runs recitation drills.</li>
             <li>A <em>PH Law Search</em> toggle limits web lookups to trusted Philippine legal sources.</li>
-            <li><em>Quiz me</em> and <em>Save as Brief</em> buttons. Saving drafts a new note into the right subject folder and never overwrites one.</li>
+            <li><em>Quiz me</em> and controls for saving drafts to the appropriate subject folder. Drafts are marked for review.</li>
             <li><strong>Scriptorium</strong> writes tutor scripts from a reviewer and checks the numbers against the sources, ready for F5 Studio.</li>
-            <li>Groq by default, Mistral as backup, a local qwen3 model offline. The note search always stays on the Mac.</li>
+            <li>Groq by default and a local qwen3 model offline. The note search always stays on the Mac.</li>
           </ul>
           <p class="tags"><span>Python</span><span>Swift</span><span>Open WebUI</span><span>Ollama</span><span>Groq</span></p>
           <span class="repo private">Private repository</span>
@@ -100,40 +177,20 @@
       </article>
 
       <article class="card reveal" tabindex="0">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="m9 10 2 2 4-4"/></svg></div>
-        <h3>Scientia Juria Mentor</h3>
-        <p class="tagline">A law tutor that only answers from my notes and cites every claim.</p>
-        <p class="tags"><span>Python</span><span>RAG</span><span>Ollama</span></p>
+        <div class="thumb"><img src="img/shots/lexicanum-textus.jpg" alt="Lexicanum listing Criminal Procedure provisions ready to paste" loading="lazy"></div>
+        <h3>Lexicanum</h3>
+        <p class="tagline">A vault clerk that finds gaps and brings official legal text into my notes.</p>
+        <p class="tags"><span>Python</span><span>Obsidian</span></p>
         <div class="detail">
-          <p>A strictly grounded tutor for my Obsidian vault. It answers only from my notes (and trusted legal
-            sites when I allow it), cites every claim, and refuses rather than guesses. Its persona is Sakura Mina,
-            a fictional law-school rival I created.</p>
+          <figure class="shot"><img src="img/shots/lexicanum-textus.jpg" alt="Lexicanum's gap report and six Rules of Court provisions previewed from LawPhil" loading="lazy">
+            <figcaption>Six Criminal Procedure provisions found missing, previewed from LawPhil, waiting for me to tick them.</figcaption></figure>
+          <p>Lexicanum checks my Lex Imperialis vault against each subject's syllabus. It flags missing
+            provisions and case digests, broken links, and incomplete case details.</p>
           <ul>
-            <li>Retrieval, then a draft, then a check of every claim against its citation. Unsupported claims are dropped, and a debug view shows why.</li>
-            <li>The vault is opened read-only, and notes-only mode works fully offline.</li>
-            <li>An evaluation harness compares chat models side by side.</li>
-            <li>Its retrieval and claim checks also power the Cogitator.</li>
+            <li>It previews provisions from LawPhil and pastes only the ones I approve into empty Textus sections.</li>
+            <li>It backs up each note before pasting and leaves my own analysis in place.</li>
           </ul>
-          <p class="tags"><span>Python</span><span>RAG</span><span>Embeddings</span><span>Evaluation</span></p>
-          <span class="repo private">Private repository</span>
-        </div>
-      </article>
-
-      <article class="card reveal" tabindex="0">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
-        <h3>Vi</h3>
-        <p class="tagline">A private, local AI companion with long-term memory.</p>
-        <p class="tags"><span>Python</span><span>Ollama</span><span>launchd</span></p>
-        <div class="detail">
-          <p>A local AI companion with long-term memory. The chat, the model and every memory stay on the Mac.
-            It's the largest of these projects, with nearly a hundred commits in two weeks.</p>
-          <ul>
-            <li>Runs as launchd services that start at login and restart if they crash.</li>
-            <li>Prompts are ordered so Ollama can reuse cached work, bringing replies to about 5–10 seconds on 16 GB.</li>
-            <li>An optional discoveries feed reads a fixed list of public feeds through a safety pipeline and sends nothing out.</li>
-          </ul>
-          <p class="tags"><span>Python</span><span>Ollama</span><span>launchd</span><span>Long-term memory</span></p>
-          <span class="repo private">Private repository</span>
+          <p class="tags"><span>Python</span><span>Obsidian</span><span>LawPhil</span></p>
         </div>
       </article>
 
@@ -143,28 +200,15 @@
         <p class="tagline">Four mentor characters who talk with you in one chat.</p>
         <p class="tags"><span>Python</span><span>Ollama</span><span>Multi-agent</span></p>
         <div class="detail">
-          <p>Mentor characters inspired by Arthur Morgan, Joshua Graham, Musashi from <em>Vagabond</em>, and Arthas
+          <p>An earlier project with mentor characters inspired by Arthur Morgan, Joshua Graham, Musashi from <em>Vagabond</em>, and Arthas
             as the devil's advocate. The members with something to say reply, all written in one model pass and
             shown as separate colored bubbles.</p>
           <ul>
             <li>Adding a member takes one persona file and one config entry.</li>
-            <li>It shares a single loaded model with Vi, with coordination code so neither app pushes the model out while the other is using it.</li>
+            <li>The Council supports online providers and an offline model through Ollama.</li>
           </ul>
           <p class="tags"><span>Python</span><span>Swift</span><span>Ollama</span></p>
           <span class="repo private">Private repository</span>
-        </div>
-      </article>
-
-
-      <article class="card reveal" tabindex="0">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 12l3 2.5L7 17M12 17h5"/></svg></div>
-        <h3>Leo OS</h3>
-        <p class="tagline">A personal site and blog with its own server and database.</p>
-        <p class="tags"><span>Node.js</span><span>SQL</span></p>
-        <div class="detail">
-          <p>An earlier personal site and blog, built on a Node.js server with a SQL database.</p>
-          <p class="tags"><span>Node.js</span><span>JavaScript</span><span>SQL</span></p>
-          <a class="repo" href="https://github.com/lloydonix/leo-dev">github.com/lloydonix/leo-dev →</a>
         </div>
       </article>
 
@@ -179,7 +223,6 @@
           <a class="repo" href="https://github.com/lloydonix/PSDtoWebpage">github.com/lloydonix/PSDtoWebpage →</a>
         </div>
       </article>
-
 
     </div>
   </section>
@@ -248,11 +291,12 @@
       <div class="split-text reveal">
         <h3 class="kicker">Why I code</h3>
         <p>Mostly for fun. I like building things, and law school gives me plenty of problems worth building for.</p>
-        <p>Everything on this page started as something I wanted for my own studying: a tutor that only answers
-          from my notes, a way to listen to my reviewers as audio, and a faster way to write case digests in my own template.</p>
+        <p>My study tools grew out of things I wanted for law school, including searchable notes, audio reviewers,
+          and case digests in my own template.</p>
         <p class="list-intro">What I'm working on now:</p>
         <ul class="now">
-          <li><strong>My Obsidian vault.</strong> Scientia Juria holds the cases and subject-tagged materials, and Ratio Juris holds my own analysis.</li>
+          <li><strong>Vi and Saki.</strong> Two local companions with their own chats and desktop rooms in Porchlight.</li>
+          <li><strong>Lex Imperialis.</strong> My Obsidian law vault, with Lexicanum to help me track gaps and add official text.</li>
           <li><strong>The Cogitator and Scriptorium.</strong> More study modes, and tutor scripts written straight from my reviewers.</li>
           <li><strong>F5 Studio.</strong> Smoother long-form audio for listening to those scripts.</li>
         </ul>
@@ -320,6 +364,6 @@
   <div id="modal-body"></div>
 </dialog>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
