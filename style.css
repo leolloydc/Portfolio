@@ -67,19 +67,17 @@ code { font-size: .88em; background: var(--tag-bg); padding: 1px 5px; border-rad
   filter: blur(calc(var(--p) * 14px)) saturate(calc(1 - var(--p) * .7));
   transform: translateY(calc(var(--p) * 60px)) scale(calc(1 + var(--p) * .05));
   /* the melt: the bottom edge dissolves upward as you scroll */
-  -webkit-mask-image: linear-gradient(to top, transparent calc(var(--p) * 110% - 10%), #000 calc(var(--p) * 110% + 22%));
-          mask-image: linear-gradient(to top, transparent calc(var(--p) * 110% - 10%), #000 calc(var(--p) * 110% + 22%));
+  -webkit-mask-image: linear-gradient(to top, transparent calc(var(--p) * 110% - 22%), #000 calc(var(--p) * 110%));
+          mask-image: linear-gradient(to top, transparent calc(var(--p) * 110% - 22%), #000 calc(var(--p) * 110%));
   will-change: opacity, filter, transform;
 }
 .hero-photo img {
   position: relative;
   height: 84vh;
-  width: min(42vw, 520px);
+  width: auto;
   max-width: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  border-radius: 2px 2px 0 0;
-  border: 1px solid var(--line);
+  object-fit: contain;
+  object-position: bottom;
 }
 .glow {
   position: absolute; left: 50%; top: 52%; width: 82%; aspect-ratio: 1;
